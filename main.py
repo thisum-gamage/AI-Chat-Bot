@@ -10,16 +10,21 @@ config = types.GenerateContentConfig(
 
 chat = client.chats.create(model="gemini-3.5-flash-lite", config=config)
 
-print("🤖 AI Chatbot Started! (Type 'exit' to quit)\n" + "=" * 40)
+print("🤖 AI Chatbot Started! (Type 'exit' to quit)\n" + "=" * 42)
 
 while True:
-    user_input = input("You: ")
+    try:
+        user_input = input("You: ")
 
-    if user_input.lower() == "exit":
-        print("🤖 AI: Goodbye Thisum! Have a great day! 👋")
-        break
+        if user_input.lower() == "exit":
+            print("🤖 AI: Goodbye Thisum! Have a great day! 👋")
+            break
 
-response = chat.send_message(user_input)
+        print("⏳ AI is thinking...")
 
-print("AI Response:")
-print(response.text)
+        response = chat.send_message(user_input)
+
+        print(f"🤖 AI: {response.text}\n")
+
+    except Exception as e:
+        print(f"\n❌ Error එකක් ආවා: {e}\n")
