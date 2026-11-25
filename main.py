@@ -1,7 +1,18 @@
+import os
+from dotenv import load_dotenv
+
 from google import genai
 from google.genai import types
 
-client = genai.Client(api_key="AQ.Ab8RN6KttuOW3nB_Qmx6x66BPI_qYdak811grs77UNFyrXfdxg")
+load_dotenv()
+
+API_KEY = os.getenv("GEMINI_API_KEY")
+
+if not API_KEY:
+    print("❌ Error: GEMINI_API_KEY එක .env file එකේ set කරලා නැත!")
+    exit()
+
+client = genai.Client(api_key=API_KEY)
 
 config = types.GenerateContentConfig(
     system_instruction="You are a helpful and friendly AI assistant.",
