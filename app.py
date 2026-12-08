@@ -29,4 +29,5 @@ if "chat" not in st.session_state:
     )
 
 if "messages" not in st.session_state:
-    st.session_state.message
+    st.session_state.messages = []
+
