@@ -9,7 +9,7 @@ load_dotenv()
 API_KEY = os.getenv("GEMINI_API_KEY")
 
 if not API_KEY:
-    print("❌ Error: GEMINI_API_KEY එක .env file එකේ set කරලා නැත!")
+    print("❌ Error: GEMINI_API_KEY not in .env file")
     exit()
 
 client = genai.Client(api_key=API_KEY)
@@ -38,4 +38,4 @@ while True:
         print(f"🤖 AI: {response.text}\n")
 
     except Exception as e:
-        print(f"\n❌ Error එකක් ආවා: {e}\n")
+        print(f"\n❌ Error occured !!!: {e}\n")
