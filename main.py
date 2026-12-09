@@ -21,7 +21,7 @@ config = types.GenerateContentConfig(
 
 chat = client.chats.create(model="gemini-3.5-flash-lite", config=config)
 
-print("🤖 AI Chatbot Started! (Type 'exit' to quit)\n" + "=" * 42)
+print("🤖 AI Chatbot Started! (Type 'exit' to quit)\n" + "=" * 44)
 
 while True:
     try:
