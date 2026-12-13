@@ -11,6 +11,7 @@ def get_stream_text(response_stream):
         if chunk.text:
             yield chunk.text
 
+
 load_dotenv()
 
 st.set_page_config(page_title="AI Chatbot", page_icon="🤖")
