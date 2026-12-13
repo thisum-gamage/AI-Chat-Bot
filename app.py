@@ -1,11 +1,11 @@
-import os
-import streamlit as st
+import os  # Module
+import streamlit as st  # streamlit - pack/lib | as = alias
 
-from dotenv import load_dotenv
-from google import genai
-from google.genai import types
+from dotenv import load_dotenv  # dotenv - pack/lib | load_dotenv - func
+from google import genai  # google - pack | genai - sub pack
+from google.genai import types  # types - module
 
-load_dotenv()
+load_dotenv()  # function
 
 st.set_page_config(page_title="AI Chatbot", page_icon="🤖")
 st.title("Gemini AI Chatbot")
