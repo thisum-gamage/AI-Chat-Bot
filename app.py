@@ -5,6 +5,12 @@ from dotenv import load_dotenv
 from google import genai
 from google.genai import types
 
+
+def get_stream_text(response_stream):
+    for chunk in response_stream:
+        if chunk.text:
+            yield chunk.text
+
 load_dotenv()
 
 st.set_page_config(page_title="AI Chatbot", page_icon="🤖")
@@ -44,12 +50,13 @@ if user_input:
 
     st.session_state.messages.append({"role": "user", "content": user_input})
 
-    response = st.session_state.chat.send_message(user_input)
-
-    st.session_state.messages.append({"role": "assistant", "content": response.text})
-
     with st.chat_message("user"):
         st.write(user_input)
 
     with st.chat_message("assistant"):
-        st.write(response.text)
+
+        response_stream = st.session_state.chat.send_message_stream(user_input)
+
+        full_response = st.write_stream(get_stream_text(response_stream))
+
+    st.session_state.messages.append({"role": "assistant", "content": full_response})
