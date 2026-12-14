@@ -4,6 +4,7 @@ import streamlit as st
 from dotenv import load_dotenv
 from google import genai
 from google.genai import types
+from google.genai.errors import APIError
 
 
 def get_stream_text(response_stream):
@@ -55,12 +56,14 @@ if user_input:
         st.write(user_input)
 
     with st.chat_message("assistant"):
-     try:
-        response_stream = st.session_state.chat.send_message_stream(user_input)
-        full_response = st.write_stream(get_stream_text(response_stream))
+        try:
+            response_stream = st.session_state.chat.send_message_stream(user_input)
+            full_response = st.write_stream(get_stream_text(response_stream))
 
-        st.session_state.messages.append({"role": "assistant", "content": full_response})
+            st.session_state.messages.append(
+                {"role": "assistant", "content": full_response}
+            )
 
-     except Exception as e:
-        st.error("Connection Failed!!! Check your internet connection")
-        st.caption(f"Technical Details: {e}")
+        except Exception as e:
+            st.error("Connection Failed!!! Check your internet connection")
+            st.caption(f"Technical Details: {e}")
