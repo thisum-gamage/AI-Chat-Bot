@@ -53,16 +53,23 @@ with st.sidebar:
         st.session_state.pop("chat", None)
         st.rerun()
 
-if "chat" not in st.session_state:
+current_settings = (selected_model, selected_temp)
+
+if (
+    "chat" not in st.session_state
+    or st.session_state.get("chat_settings") != current_settings
+):
 
     config = types.GenerateContentConfig(
         system_instruction="You are a helpful and friendly AI assistant.",
-        temperature=0.7,
+        temperature=selected_temp,
     )
 
     st.session_state.chat = st.session_state.client.chats.create(
-        model="gemini-3.5-flash-lite", config=config
+        model=selected_model, config=config
     )
+
+    st.session_state.chat_settings = current_settings
 
 if "messages" not in st.session_state:
     st.session_state.messages = []
