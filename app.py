@@ -64,6 +64,10 @@ if user_input:
                 {"role": "assistant", "content": full_response}
             )
 
+        except APIError as e:
+            st.error("API Error Occured!!! Check your usage")
+            st.caption(f"API Error Code: {e.code} | Description: {e.message}")
+
         except Exception as e:
-            st.error("Connection Failed!!! Check your internet connection")
+            st.warning("Connection Failed!!! Check your internet connection")
             st.caption(f"Technical Details: {e}")
