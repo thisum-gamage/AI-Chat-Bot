@@ -27,6 +27,32 @@ if not API_KEY:
 if "client" not in st.session_state:
     st.session_state.client = genai.Client(api_key=API_KEY)
 
+with st.sidebar:
+    st.header("⚙️ Settings")
+
+    selected_model = st.selectbox(
+        label="Choose Model:",
+        options=[
+            "gemini-3.5-flash-lite",
+            "gemini-4-hydrogen",
+            "gemini-3.8-flash",
+            "gemini-3.6-flash",
+            "gemini-3.1-flash-lite",
+            "gemini-3-flash-preview",
+            "gemini-2.5-flash-lite",
+        ],
+        index=0,
+    )
+
+    selected_temp = st.slider(
+        label="Thinking", min_value=0.0, max_value=2.0, value=0.7, step=0.1
+    )
+
+    if st.button("🗑️ Clear Chat"):
+        st.session_state.messages = []
+        st.session_state.pop("chat", None)
+        st.rerun()
+
 if "chat" not in st.session_state:
 
     config = types.GenerateContentConfig(
@@ -65,9 +91,9 @@ if user_input:
             )
 
         except APIError as e:
-            st.error("API Error Occured!!! Check your usage")
+            st.error("API Error Occured !!! Check your usage")
             st.caption(f"API Error Code: {e.code} | Description: {e.message}")
 
         except Exception as e:
-            st.warning("Connection Failed!!! Check your internet connection")
+            st.warning("Connection Failed !!! Check your internet connection")
             st.caption(f"Technical Details: {e}")
