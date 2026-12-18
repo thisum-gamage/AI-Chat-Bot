@@ -21,7 +21,7 @@ st.title("Gemini AI Chatbot")
 API_KEY = os.getenv("GEMINI_API_KEY")
 
 if not API_KEY:
-    st.error("Please set your GEMINI_API_KEY in the .env file!")
+    st.error("Please set your GEMINI_API_KEY in the .env file or Streamlit Secrets!")
     st.stop()
 
 if "client" not in st.session_state:
@@ -45,7 +45,7 @@ with st.sidebar:
     )
 
     selected_temp = st.slider(
-        label="Thinking", min_value=0.0, max_value=2.0, value=0.7, step=0.1
+        label="Temperature", min_value=0.0, max_value=2.0, value=0.7, step=0.1
     )
 
     if st.button("🗑️ Clear Chat"):
@@ -60,6 +60,8 @@ if (
     or st.session_state.get("chat_settings") != current_settings
 ):
 
+    settings_changed = "chat_settings" in st.session_state
+
     config = types.GenerateContentConfig(
         system_instruction="You are a helpful and friendly AI assistant.",
         temperature=selected_temp,
@@ -70,6 +72,10 @@ if (
     )
 
     st.session_state.chat_settings = current_settings
+
+    if settings_changed:
+        st.session_state.messages = []
+        st.toast("Model or temperature updated — started a new chat session.")
 
 if "messages" not in st.session_state:
     st.session_state.messages = []
@@ -83,8 +89,6 @@ user_input = st.chat_input("Type your message...")
 
 if user_input:
 
-    st.session_state.messages.append({"role": "user", "content": user_input})
-
     with st.chat_message("user"):
         st.write(user_input)
 
@@ -93,12 +97,18 @@ if user_input:
             response_stream = st.session_state.chat.send_message_stream(user_input)
             full_response = st.write_stream(get_stream_text(response_stream))
 
-            st.session_state.messages.append(
-                {"role": "assistant", "content": full_response}
-            )
+            if full_response:
+                st.session_state.messages.append(
+                    {"role": "user", "content": user_input}
+                )
+                st.session_state.messages.append(
+                    {"role": "assistant", "content": full_response}
+                )
+            else:
+                st.warning("No response text was returned. Please try again.")
 
         except APIError as e:
-            st.error("API Error Occured !!! Check your usage")
+            st.error("API Error Occurred !!! Please check your quota or try another model.")
             st.caption(f"API Error Code: {e.code} | Description: {e.message}")
 
         except Exception as e:
