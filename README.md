@@ -1,4 +1,3 @@
-
 <div align="center">
 
 # 🤖 AI Chatbot
@@ -28,7 +27,7 @@ Experience the web version here:
 
 **[Launch AI Chatbot](https://tg-ai-chatbot.streamlit.app/)**
 
-*Note: The live demo provides access to the Streamlit web version.*
+_Note: The live demo provides access to the Streamlit web version and runs on a shared free-tier API quota, so temporary rate limits may occur. In-session chat history resets on page refresh._
 
 ---
 
@@ -42,19 +41,19 @@ Experience the web version here:
 - **Temperature Control:** Adjust response generation temperature using the Streamlit sidebar.
 - **Clear Chat:** Reset the conversation and start a new chat.
 - **Error Handling:** Handle API errors and connection issues in the web application, with exception handling in the CLI.
-- **Environment Variable Support:** Load the Gemini API key securely from a `.env` file.
+- **Environment Variable Support:** Load the Gemini API key securely from a `.env` file locally and Streamlit Secrets in cloud deployment.
 
 ---
 
 ## 🛠️ Tech Stack
 
-| Technology | Purpose |
-|:---|:---|
-| Python | Core programming language |
-| Streamlit | Web application framework |
-| Google GenAI SDK (`google-genai`) | Gemini API integration |
-| python-dotenv | Environment variable management |
-| Streamlit Community Cloud | Web application deployment |
+| Technology                        | Purpose                         |
+| :-------------------------------- | :------------------------------ |
+| Python                            | Core programming language       |
+| Streamlit                         | Web application framework       |
+| Google GenAI SDK (`google-genai`) | Gemini API integration          |
+| python-dotenv                     | Environment variable management |
+| Streamlit Community Cloud         | Web application deployment      |
 
 ---
 
