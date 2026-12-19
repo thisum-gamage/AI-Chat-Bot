@@ -6,12 +6,22 @@ from google import genai
 from google.genai import types
 from google.genai.errors import APIError
 
+MODEL_OPTIONS={
+    "⚡ Gemini 3.5 Flash-Lite": "gemini-3.5-flash-lite",
+    "🎈 Gemini Helium": "gemini-helium",
+    "💧 Gemini 4 Hydrogen": "gemini-4-hydrogen",
+    "🚀 Gemini 3.8 Flash": "gemini-3.8-flash",
+    "✨ Gemini 3.6 Flash": "gemini-3.6-flash",
+    "🍃 Gemini 3.1 Flash-Lite": "gemini-3.1-flash-lite",
+    "🧪 Gemini 3 Flash Preview": "gemini-3-flash-preview",
+    "🔹 Gemini 2.5 Flash-Lite": "gemini-2.5-flash-lite",
+    "🧠 Gemini Decision 2": "gemini-decision-2",
+}
 
 def get_stream_text(response_stream):
     for chunk in response_stream:
         if chunk.text:
             yield chunk.text
-
 
 load_dotenv()
 
@@ -34,12 +44,14 @@ with st.sidebar:
         label="Choose Model:",
         options=[
             "gemini-3.5-flash-lite",
+            "gemini-helium",
             "gemini-4-hydrogen",
             "gemini-3.8-flash",
             "gemini-3.6-flash",
             "gemini-3.1-flash-lite",
             "gemini-3-flash-preview",
             "gemini-2.5-flash-lite",
+            "gemini-decision-2",
         ],
         index=0,
     )
@@ -85,6 +97,8 @@ for message in st.session_state.messages:
     with st.chat_message(message["role"]):
         st.write(message["content"])
 
+#toolbar 
+
 user_input = st.chat_input("Type your message...")
 
 if user_input:
@@ -108,7 +122,9 @@ if user_input:
                 st.warning("No response text was returned. Please try again.")
 
         except APIError as e:
-            st.error("API Error Occurred !!! Please check your quota or try another model.")
+            st.error(
+                "API Error Occurred !!! Please check your quota or try another model."
+            )
             st.caption(f"API Error Code: {e.code} | Description: {e.message}")
 
         except Exception as e:
