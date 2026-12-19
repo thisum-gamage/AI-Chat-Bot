@@ -6,7 +6,7 @@ from google import genai
 from google.genai import types
 from google.genai.errors import APIError
 
-MODEL_OPTIONS={
+MODEL_OPTIONS = {
     "⚡ Gemini 3.5 Flash-Lite": "gemini-3.5-flash-lite",
     "🎈 Gemini Helium": "gemini-helium",
     "💧 Gemini 4 Hydrogen": "gemini-4-hydrogen",
@@ -18,10 +18,12 @@ MODEL_OPTIONS={
     "🧠 Gemini Decision 2": "gemini-decision-2",
 }
 
+
 def get_stream_text(response_stream):
     for chunk in response_stream:
         if chunk.text:
             yield chunk.text
+
 
 load_dotenv()
 
@@ -37,32 +39,42 @@ if not API_KEY:
 if "client" not in st.session_state:
     st.session_state.client = genai.Client(api_key=API_KEY)
 
-with st.sidebar:
-    st.header("⚙️ Settings")
 
-    selected_model = st.selectbox(
+if "messages" not in st.session_state:
+    st.session_state.messages = []
+
+for message in st.session_state.messages:
+
+    with st.chat_message(message["role"]):
+        st.write(message["content"])
+
+col1, col2, col3 = st.columns([3, 1.5, 1.5], vertical_alignment="bottom")
+
+with col1:
+    selected_model_name = st.selectbox(
         label="Choose Model:",
-        options=[
-            "gemini-3.5-flash-lite",
-            "gemini-helium",
-            "gemini-4-hydrogen",
-            "gemini-3.8-flash",
-            "gemini-3.6-flash",
-            "gemini-3.1-flash-lite",
-            "gemini-3-flash-preview",
-            "gemini-2.5-flash-lite",
-            "gemini-decision-2",
-        ],
+        options=list(MODEL_OPTIONS.keys()),
         index=0,
+        label_visibility="collapsed",
     )
+    selected_model = MODEL_OPTIONS[selected_model_name]
 
-    selected_temp = st.slider(
-        label="Temperature", min_value=0.0, max_value=2.0, value=0.7, step=0.1
-    )
+with col2:
+    with st.popover("Temp"):
+        selected_temp = st.slider(
+            label="Temperature",
+            min_value=0.0,
+            max_value=2.0,
+            value=0.7,
+            step=0.1,
+        )
+        st.caption(f"Current: **{selected_temp}**")
 
-    if st.button("🗑️ Clear Chat"):
+with col3:
+    if st.button("Clear", use_container_width=True):
         st.session_state.messages = []
         st.session_state.pop("chat", None)
+        st.session_state.pop("chat_settings", None)
         st.rerun()
 
 current_settings = (selected_model, selected_temp)
@@ -88,16 +100,6 @@ if (
     if settings_changed:
         st.session_state.messages = []
         st.toast("Model or temperature updated — started a new chat session.")
-
-if "messages" not in st.session_state:
-    st.session_state.messages = []
-
-for message in st.session_state.messages:
-
-    with st.chat_message(message["role"]):
-        st.write(message["content"])
-
-#toolbar 
 
 user_input = st.chat_input("Type your message...")
 
