@@ -19,7 +19,7 @@ AI Chatbot is a Python-based conversational AI application powered by Google's G
 
 The project provides two ways to interact with the AI assistant: a web-based interface built with Streamlit and a command-line interface (CLI). Users can have conversations with Gemini through either interface.
 
-The web application also includes additional controls for selecting Gemini models, adjusting response temperature, and managing chat history.
+The web application includes a clean, responsive bottom toolbar for selecting Gemini models and adjusting response temperature, header controls for exporting or clearing conversations, and built-in session rate limiting.
 
 ### 🚀 Live Demo
 
@@ -37,9 +37,10 @@ _Note: The live demo provides access to the Streamlit web version and runs on a 
 - **Gemini-Powered Conversations:** Generate AI responses using Google's Gemini models.
 - **Streaming Responses:** Receive progressively generated responses in the Streamlit application.
 - **Session-Based Chat History:** Maintain conversation history during the active application session.
-- **Gemini Model Selection:** Choose from multiple available Gemini models through the web interface.
-- **Temperature Control:** Adjust response generation temperature using the Streamlit sidebar.
-- **Clear Chat:** Reset the conversation and start a new chat.
+- **Responsive Bottom Toolbar:** Select from multiple Gemini models and adjust response temperature via a popover menu fixed neatly above the chat input (styled for both desktop and mobile screens).
+- **Export Chat History:** Download the current conversation as a formatted Markdown (`.md`) file using the header **Save** button.
+- **Clear Chat:** Reset the conversation and start a fresh chat session with one click.
+- **Built-in Usage Protection:** Includes per-session message limits (15 messages), a 3-second cooldown between messages, and a 1,000-character input limit to reduce spam and preserve API quota.
 - **Error Handling:** Handle API errors and connection issues in the web application, with exception handling in the CLI.
 - **Environment Variable Support:** Load the Gemini API key securely from a `.env` file locally and Streamlit Secrets in cloud deployment.
 
@@ -64,7 +65,7 @@ Follow these instructions to set up and run the project locally.
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/thisum-gamage/AI-Chat-Bot.git
+git clone [https://github.com/thisum-gamage/AI-Chat-Bot.git](https://github.com/thisum-gamage/AI-Chat-Bot.git)
 ```
 
 ### 2. Navigate to the Project Directory
