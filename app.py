@@ -1,4 +1,5 @@
 import os
+import time
 import streamlit as st
 
 from dotenv import load_dotenv
@@ -34,6 +35,9 @@ def format_chat_as_markdown(messages):
 
 
 load_dotenv()
+
+MAX_MESSAGES_PER_SESSION = 15
+COOLDOWN_SECONDS = 3
 
 st.set_page_config(page_title="AI Chatbot", page_icon="🤖")
 
@@ -148,9 +152,31 @@ if (
         st.session_state.messages = []
         st.toast("Model or temperature updated — started a new chat session.")
 
-user_input = st.chat_input("Type your message...")
+if "user_msg_count" not in st.session_state:
+    st.session_state.user_msg_count = 0
+if "last_msg_time" not in st.session_state:
+    st.session_state.last_msg_time = 0.0
+
+user_input = st.chat_input("Type your message...", max_chars=1000)
 
 if user_input:
+    now = time.time()
+
+    if st.session_state.user_msg_count >= MAX_MESSAGES_PER_SESSION:
+        st.warning(
+            f"Message limit reached ({MAX_MESSAGES_PER_SESSION} messages). "
+            "Please refresh the page later to start a new session."
+        )
+        st.stop()
+
+    elapsed = now - st.session_state.last_msg_time
+    if elapsed < COOLDOWN_SECONDS:
+        wait_time = int(COOLDOWN_SECONDS - elapsed) + 1
+        st.warning(f"Please wait {wait_time}s before sending another message.")
+        st.stop()
+
+    st.session_state.user_msg_count += 1
+    st.session_state.last_msg_time = now
 
     with st.chat_message("user"):
         st.write(user_input)
