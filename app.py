@@ -41,18 +41,18 @@ st.markdown(
     """
     <style>
     .st-key-bottom_toolbar {
-        position: fixed;
-        bottom: 4.5rem;
-        left: 50%;
-        transform: translateX(-50%);
-        width: 100%;
-        max-width: 736px;
-        padding: 0 1rem;
-        z-index: 99;
+        position: fixed !important;
+        bottom: 5.8rem !important;
+        left: 50% !important;
+        transform: translateX(-50%) !important;
+        width: 100% !important;
+        max-width: 736px !important;
+        padding: 0 1rem !important;
+        z-index: 99999 !important;
     }
 
     .block-container {
-        padding-bottom: 10rem !important;
+        padding-bottom: 11rem !important;
     }
     </style>
     """,
