@@ -58,6 +58,31 @@ st.markdown(
     .block-container {
         padding-bottom: 12rem !important;
     }
+
+    @media (max-width: 768px) {
+        .st-key-bottom_toolbar {
+            bottom: 0.5rem !important;
+            left: 53.2% !important;
+            padding: 0 2rem !important;
+        }
+
+        .st-key-bottom_toolbar [data-testid="stHorizontalBlock"] {
+            flex-direction: row !important;
+            flex-wrap: nowrap !important;
+            gap: 0.5rem !important;
+            align-items: center !important;
+        }
+
+        .st-key-bottom_toolbar [data-testid="stColumn"]:first-child {
+            flex: 3 !important;
+            min-width: 0 !important;
+        }
+
+        .st-key-bottom_toolbar [data-testid="stColumn"]:last-child {
+            flex: 1 !important;
+            min-width: fit-content !important;
+        }
+    }
     </style>
     """,
     unsafe_allow_html=True,
