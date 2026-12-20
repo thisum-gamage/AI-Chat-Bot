@@ -25,10 +25,67 @@ def get_stream_text(response_stream):
             yield chunk.text
 
 
+def format_chat_as_markdown(messages):
+    lines = ["# Gemini AI Chat Export\n"]
+    for msg in messages:
+        role = "**You**" if msg["role"] == "user" else "**Gemini**"
+        lines.append(f"### {role}\n{msg['content']}\n")
+    return "\n---\n\n".join(lines)
+
+
 load_dotenv()
 
 st.set_page_config(page_title="AI Chatbot", page_icon="🤖")
-st.title("Gemini AI Chatbot")
+
+st.markdown(
+    """
+    <style>
+    .st-key-bottom_toolbar {
+        position: fixed;
+        bottom: 4.5rem;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100%;
+        max-width: 736px;
+        padding: 0 1rem;
+        z-index: 99;
+    }
+
+    .block-container {
+        padding-bottom: 10rem !important;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
+if "messages" not in st.session_state:
+    st.session_state.messages = []
+
+header_col1, header_col2, header_col3 = st.columns(
+    [3.5, 1.2, 1.1], vertical_alignment="center"
+)
+
+with header_col1:
+    st.title("Gemini AI Chatbot")
+
+with header_col2:
+    chat_md = format_chat_as_markdown(st.session_state.messages)
+    st.download_button(
+        label="⬇️ Save",
+        data=chat_md,
+        file_name="gemini_chat.md",
+        mime="text/markdown",
+        disabled=len(st.session_state.messages) == 0,
+        use_container_width=True,
+    )
+
+with header_col3:
+    if st.button("🗑️ Clear", use_container_width=True):
+        st.session_state.messages = []
+        st.session_state.pop("chat", None)
+        st.session_state.pop("chat_settings", None)
+        st.rerun()
 
 API_KEY = os.getenv("GEMINI_API_KEY")
 
@@ -39,16 +96,12 @@ if not API_KEY:
 if "client" not in st.session_state:
     st.session_state.client = genai.Client(api_key=API_KEY)
 
-
-if "messages" not in st.session_state:
-    st.session_state.messages = []
-
 for message in st.session_state.messages:
-
     with st.chat_message(message["role"]):
         st.write(message["content"])
 
-col1, col2, col3 = st.columns([3, 1.5, 1.5], vertical_alignment="bottom")
+with st.container(key="bottom_toolbar"):
+    col1, col2 = st.columns([3, 1], vertical_alignment="bottom")
 
 with col1:
     selected_model_name = st.selectbox(
@@ -69,13 +122,6 @@ with col2:
             step=0.1,
         )
         st.caption(f"Current: **{selected_temp}**")
-
-with col3:
-    if st.button("Clear", use_container_width=True):
-        st.session_state.messages = []
-        st.session_state.pop("chat", None)
-        st.session_state.pop("chat_settings", None)
-        st.rerun()
 
 current_settings = (selected_model, selected_temp)
 
