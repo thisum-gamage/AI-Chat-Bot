@@ -103,25 +103,26 @@ for message in st.session_state.messages:
 with st.container(key="bottom_toolbar"):
     col1, col2 = st.columns([3, 1], vertical_alignment="bottom")
 
-with col1:
-    selected_model_name = st.selectbox(
-        label="Choose Model:",
-        options=list(MODEL_OPTIONS.keys()),
-        index=0,
-        label_visibility="collapsed",
-    )
+    with col1:
+        selected_model_name = st.selectbox(
+            label="Choose Model:",
+            options=list(MODEL_OPTIONS.keys()),
+            index=0,
+            label_visibility="collapsed",
+        )
+
     selected_model = MODEL_OPTIONS[selected_model_name]
 
-with col2:
-    with st.popover("Temp"):
-        selected_temp = st.slider(
-            label="Temperature",
-            min_value=0.0,
-            max_value=2.0,
-            value=0.7,
-            step=0.1,
-        )
-        st.caption(f"Current: **{selected_temp}**")
+    with col2:
+        with st.popover("Temp"):
+            selected_temp = st.slider(
+                label="Temperature",
+                min_value=0.0,
+                max_value=2.0,
+                value=0.7,
+                step=0.1,
+            )
+            st.caption(f"Current: **{selected_temp}**")
 
 current_settings = (selected_model, selected_temp)
 
@@ -166,6 +167,7 @@ if user_input:
                 st.session_state.messages.append(
                     {"role": "assistant", "content": full_response}
                 )
+                st.rerun()
             else:
                 st.warning("No response text was returned. Please try again.")
 
