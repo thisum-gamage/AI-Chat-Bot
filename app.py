@@ -42,7 +42,7 @@ st.markdown(
     <style>
     .st-key-bottom_toolbar {
         position: fixed !important;
-        bottom: 5.8rem !important;
+        bottom: 7.5rem !important;
         left: 50% !important;
         transform: translateX(-50%) !important;
         width: 100% !important;
@@ -52,7 +52,7 @@ st.markdown(
     }
 
     .block-container {
-        padding-bottom: 11rem !important;
+        padding-bottom: 12rem !important;
     }
     </style>
     """,
